@@ -3,19 +3,15 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  Download,
-  Github,
   Layers,
   Mail,
   MapPin,
   Moon,
   QrCode,
-  Smartphone,
   Sun,
   Terminal,
 } from 'lucide-react';
 import { PROFILE, PROJECTS, TECH_STACKS, type ProjectCategory, type ProjectItem } from './data/portfolio';
-import { downloadVCard } from './utils/vcard';
 import { QrCardModal } from './components/QrCardModal';
 import { ProjectModal } from './components/ProjectModal';
 
@@ -192,48 +188,6 @@ export function App() {
                   </>
                 )}
               </button>
-
-              <button
-                onClick={downloadVCard}
-                className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition ${
-                  isDark
-                    ? 'border-zinc-700 bg-zinc-800/80 text-zinc-100 hover:bg-zinc-800'
-                    : 'border-zinc-300 bg-zinc-100 text-zinc-800 hover:bg-zinc-200'
-                }`}
-              >
-                <Download className="h-4 w-4 text-indigo-400" />
-                <span>명함 저장 (.vcf)</span>
-              </button>
-
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition ${
-                  isDark
-                    ? 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700 hover:text-white'
-                    : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50'
-                }`}
-              >
-                <Github className="h-4 w-4" />
-                <span>GitHub</span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
-              </a>
-
-              <a
-                href={PROFILE.googlePlayUrl}
-                target="_blank"
-                rel="noreferrer"
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition ${
-                  isDark
-                    ? 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700 hover:text-white'
-                    : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50'
-                }`}
-              >
-                <Smartphone className="h-4 w-4 text-emerald-400" />
-                <span>Google Play</span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
-              </a>
             </div>
           </div>
 
@@ -471,9 +425,6 @@ export function App() {
             © {new Date().getFullYear()} {PROFILE.nameKo} ({PROFILE.nameEn}). Built as a Zero-Server Static Portfolio.
           </p>
           <div className="flex items-center gap-4">
-            <button onClick={downloadVCard} className="hover:text-indigo-400 transition">
-              vCard 다운로드
-            </button>
             <button onClick={() => setQrOpen(true)} className="hover:text-indigo-400 transition">
               QR 명함 보기
             </button>

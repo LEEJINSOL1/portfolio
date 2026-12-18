@@ -1,8 +1,7 @@
 import { useEffect } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { Download, X, Share2 } from 'lucide-react';
+import { X, Share2 } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
-import { downloadVCard } from '../utils/vcard';
 
 interface QrCardModalProps {
   open: boolean;
@@ -72,17 +71,9 @@ export function QrCardModal({ open, onClose, isDark }: QrCardModalProps) {
             />
           </div>
 
-          <p className={`mb-5 text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+          <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
             스마트폰 카메라로 QR 코드를 스캔하면<br />현재 포트폴리오 명함 페이지로 바로 연결됩니다.
           </p>
-
-          <button
-            onClick={downloadVCard}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500"
-          >
-            <Download className="h-4 w-4" />
-            연락처에 바로 저장 (.vcf)
-          </button>
         </div>
       </div>
     </div>

@@ -29,7 +29,7 @@ export const PROFILE = {
   bio: 'AI 비전 앱, 스마트워치 연동 금융 앱, 탈중앙화 신원(DID) 네트워크, 온체인 매칭 엔진 및 기업 플랫폼까지 기획·설계·배포 전 과정을 직접 수행합니다.',
   location: 'Seoul, South Korea',
   availability: '프로젝트 협업 & 외주 문의 가능',
-  email: 'contact@jinsol.dev',
+  email: 'soll080345@gmail.com',
   githubUrl: 'https://github.com/LEEJINSOL1',
   googlePlayUrl: 'https://play.google.com/store/apps',
   websiteUrl: 'https://leejinsol1.github.io/portfolio/',
