@@ -266,12 +266,12 @@ export function App() {
               <div>
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-medium uppercase tracking-wider text-indigo-400">
-                    Core Focus
+                    Work Process
                   </span>
                   <Terminal className="h-4 w-4 text-indigo-400" />
                 </div>
                 <p className={`mt-3 text-sm leading-relaxed ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>
-                  모바일 앱 스토어 실출시부터 Web3·트레이딩 엔진, B2B 기업 플랫폼까지 End-to-End 구축 경험을 보유하고 있습니다.
+                  매주 작업물을 의뢰자분께 공유드리며, 만족할 만한 결과물이 나올 때까지 함께 고민하고 개발합니다.
                 </p>
               </div>
               <div className="mt-4 flex flex-wrap gap-1.5">
