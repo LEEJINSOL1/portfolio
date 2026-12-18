@@ -1,0 +1,5 @@
+node_modules
+dist
+.DS_Store
+*.log
+포트폴리오_내가했던_프로젝트
