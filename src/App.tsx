@@ -82,10 +82,7 @@ export function App() {
         }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-          <a href="#top" className="flex items-center gap-2.5 font-semibold tracking-tight">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 font-mono text-sm font-bold text-white shadow-sm shadow-indigo-500/30">
-              JL
-            </span>
+          <a href="#top" className="flex items-center gap-2 font-semibold tracking-tight">
             <span className="text-sm sm:text-base">{PROFILE.nameKo}</span>
             <span className={`hidden font-mono text-xs sm:inline ${isDark ? 'text-zinc-500' : 'text-zinc-400'}`}>
               / {PROFILE.nameEn}
@@ -456,7 +453,7 @@ export function App() {
       >
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs sm:flex-row sm:px-6">
           <p>
-            © {new Date().getFullYear()} {PROFILE.nameKo} ({PROFILE.nameEn}). Built as a Zero-Server Static Portfolio.
+            © {new Date().getFullYear()} {PROFILE.nameKo} ({PROFILE.nameEn}) · 사업자등록번호 {PROFILE.businessNumber}
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <button onClick={() => setQrOpen(true)} className="hover:text-indigo-400 transition">
