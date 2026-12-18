@@ -7,6 +7,7 @@ import {
   Mail,
   MapPin,
   Moon,
+  Phone,
   QrCode,
   Sun,
   Terminal,
@@ -25,6 +26,7 @@ const CATEGORY_TABS: { id: ProjectCategory; label: string }[] = [
 export function App() {
   const [isDark, setIsDark] = useState(true);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -41,6 +43,16 @@ export function App() {
       setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
       window.location.href = `mailto:${PROFILE.email}`;
+    }
+  };
+
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.phone);
+      setCopiedPhone(true);
+      setTimeout(() => setCopiedPhone(false), 2000);
+    } catch {
+      window.location.href = `tel:${PROFILE.phone}`;
     }
   };
 
@@ -188,6 +200,28 @@ export function App() {
                   </>
                 )}
               </button>
+
+              <button
+                onClick={handleCopyPhone}
+                className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition ${
+                  isDark
+                    ? 'border-zinc-700 bg-zinc-800/80 text-zinc-100 hover:bg-zinc-800'
+                    : 'border-zinc-300 bg-zinc-100 text-zinc-800 hover:bg-zinc-200'
+                }`}
+              >
+                {copiedPhone ? (
+                  <>
+                    <Check className="h-4 w-4 text-emerald-400" />
+                    <span>연락처 복사됨</span>
+                  </>
+                ) : (
+                  <>
+                    <Phone className="h-4 w-4 text-indigo-400" />
+                    <span>{PROFILE.phone}</span>
+                    <Copy className="h-3.5 w-3.5 opacity-60" />
+                  </>
+                )}
+              </button>
             </div>
           </div>
 
@@ -207,7 +241,7 @@ export function App() {
                 </span>
                 <Layers className="h-4 w-4 text-indigo-400" />
               </div>
-              <div className="mt-4 grid grid-cols-3 gap-3">
+              <div className="mt-4 grid grid-cols-2 gap-4">
                 {PROFILE.stats.map((stat) => (
                   <div key={stat.label}>
                     <div className="text-xl font-extrabold tracking-tight sm:text-2xl">
@@ -424,9 +458,12 @@ export function App() {
           <p>
             © {new Date().getFullYear()} {PROFILE.nameKo} ({PROFILE.nameEn}). Built as a Zero-Server Static Portfolio.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <button onClick={() => setQrOpen(true)} className="hover:text-indigo-400 transition">
               QR 명함 보기
+            </button>
+            <button onClick={handleCopyPhone} className="hover:text-indigo-400 transition">
+              {PROFILE.phone}
             </button>
             <button onClick={handleCopyEmail} className="hover:text-indigo-400 transition">
               {PROFILE.email}
